@@ -25,9 +25,9 @@
                     },
                     colors: {
                         brand: {
-                            deep: '#060913',
-                            card: '#0e1526',
-                            border: '#1e293b',
+                            deep: 'var(--bg-deep)',
+                            card: 'var(--bg-card)',
+                            border: 'var(--border)',
                             accent: '#6366f1',
                             accentHover: '#4f46e5',
                             cyan: '#06b6d4',
@@ -84,6 +84,15 @@
                 </div>
 
                 <div class="flex items-center gap-4">
+                    <button onclick="toggleTheme()" class="p-2.5 bg-brand-border/60 hover:bg-brand-border text-slate-200 hover:text-white rounded-xl border border-brand-border/80 transition-all duration-300 flex items-center justify-center" aria-label="Cambiar tema">
+                        <svg id="sunIcon" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                        </svg>
+                        <svg id="moonIcon" class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
                     <button onclick="toggleCarrito(true)" class="relative p-2.5 bg-brand-border/60 hover:bg-brand-border text-slate-200 hover:text-white rounded-xl border border-brand-border/80 transition-all duration-300 flex items-center gap-2 group">
                         <svg class="w-5 h-5 text-indigo-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -488,7 +497,7 @@
                         <span class="text-2xl font-black text-white">$<span id="total">0</span></span>
                     </div>
 
-                    <button onclick="pagar()" class="w-full py-4 px-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                    <button id="btnPagar" onclick="pagar()" class="w-full py-4 px-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                         Pagar ahora
                     </button>

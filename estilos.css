@@ -1,14 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
+:root {
+  --bg-deep: #060913;
+  --bg-card: #0e1526;
+  --border: rgba(30, 41, 59, 0.65);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --glass-bg: rgba(15, 23, 42, 0.65);
+  --glass-navbar: rgba(6, 9, 19, 0.7);
+  --scrollbar-track: #060913;
+  --scrollbar-thumb: #1e293b;
+  --grid-color: rgba(99, 102, 241, 0.04);
+}
+
+.light-theme {
+  --bg-deep: #f8fafc;
+  --bg-card: #ffffff;
+  --border: rgba(226, 232, 240, 0.8);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-navbar: rgba(248, 250, 252, 0.85);
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --grid-color: rgba(99, 102, 241, 0.07);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   font-family: 'Outfit', sans-serif;
-  background-color: #060913;
-  color: #f8fafc;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::-webkit-scrollbar {
@@ -17,13 +44,13 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #060913;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
-  border: 3px solid #060913;
+  border: 3px solid var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -33,8 +60,8 @@ body {
 .tech-grid-bg {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
 }
 
 @keyframes float {
@@ -70,10 +97,11 @@ body {
 }
 
 .glass-panel {
-  background: rgba(15, 23, 42, 0.65);
+  background: var(--glass-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .glass-panel:hover {
@@ -82,10 +110,85 @@ body {
 }
 
 .glass-navbar {
-  background: rgba(6, 9, 19, 0.7);
+  background: var(--glass-navbar);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Reglas de sobreescritura para el Tema Claro */
+.light-theme .text-white,
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme h4,
+.light-theme th,
+.light-theme td {
+  color: #0f172a !important;
+}
+
+.light-theme .text-slate-100 {
+  color: #1e293b !important;
+}
+
+.light-theme .text-slate-200 {
+  color: #334155 !important;
+}
+
+.light-theme .text-slate-300 {
+  color: #475569 !important;
+}
+
+.light-theme .text-slate-400 {
+  color: #57657a !important;
+}
+
+.light-theme .text-slate-500 {
+  color: #64748b !important;
+}
+
+.light-theme .bg-brand-deep {
+  background-color: var(--bg-deep) !important;
+}
+
+.light-theme .bg-brand-card {
+  background-color: var(--bg-card) !important;
+}
+
+.light-theme .border-brand-border,
+.light-theme .border-brand-border\/40,
+.light-theme .border-brand-border\/50,
+.light-theme .border-brand-border\/60,
+.light-theme .border-brand-border\/65,
+.light-theme .border-brand-border\/80,
+.light-theme .border-b\/50 {
+  border-color: var(--border) !important;
+}
+
+.light-theme .bg-brand-border\/30,
+.light-theme .bg-brand-border\/40,
+.light-theme .bg-brand-border\/60,
+.light-theme .bg-brand-border\/20 {
+  background-color: rgba(226, 232, 240, 0.5) !important;
+}
+
+.light-theme .bg-brand-card\/50,
+.light-theme .bg-brand-card\/25 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.light-theme input, 
+.light-theme textarea, 
+.light-theme select {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.light-theme input::placeholder, 
+.light-theme textarea::placeholder {
+  color: #94a3b8 !important;
 }
 
 .glow-card-indigo:hover {

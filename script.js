@@ -1,73 +1,140 @@
-const productos = [
-    {
-        id: 1,
-        nombre: "Laptop Gamer",
-        precio: 1200,
-        imagen: "imagenes/laptop.jpg",
-        categoria: "hardware",
-        descripcion: "Intel Core i7, 16GB RAM, SSD 512GB. Rendimiento excepcional para cualquier juego.",
-        etiqueta: "Más Vendido",
-        rating: 5,
-        reviews: 142
-    },
-    {
-        id: 2,
-        nombre: "Teclado RGB",
-        precio: 80,
-        imagen: "imagenes/teclado gamer.jpeg",
-        categoria: "perifericos",
-        descripcion: "Iluminación RGB totalmente configurable, switches mecánicos de alta durabilidad.",
-        etiqueta: "Nuevo",
-        rating: 4,
-        reviews: 86
-    },
-    {
-        id: 3,
-        nombre: "Mouse Gamer",
-        precio: 35,
-        imagen: "imagenes/mousegamer.jpeg",
-        categoria: "perifericos",
-        descripcion: "Sensor óptico de alta precisión ideal para eSports y largas sesiones de trabajo.",
-        etiqueta: "Oferta",
-        rating: 5,
-        reviews: 94
-    },
-    {
-        id: 4,
-        nombre: "Monitor",
-        precio: 180,
-        imagen: "imagenes/monitor.jpg",
-        categoria: "hardware",
-        descripcion: "Pantalla IPS Full HD con frecuencia de actualización optimizada para juego fluido.",
-        etiqueta: "Recomendado",
-        rating: 4,
-        reviews: 58
-    },
-    {
-        id: 5,
-        nombre: "Audífonos",
-        precio: 60,
-        imagen: "imagenes/audifono gamer.jpeg",
-        categoria: "perifericos",
-        descripcion: "Sonido envolvente 7.1 posicional, micrófono retráctil y almohadillas viscoelásticas.",
-        etiqueta: "Popular",
-        rating: 5,
-        reviews: 120
-    }
-];
-
+let productos = [];
+ 
 let carrito = [];
 let couponApplied = false;
 let discountMultiplier = 1.0;
 let activeCategory = "todos";
 let searchWord = "";
 let activeSort = "defecto";
-
+ 
+const API_BASE_URL = "http://localhost:8080/orders";
+const API_PRODUCTS_URL = "http://localhost:8080/products";
+ 
 document.addEventListener("DOMContentLoaded", () => {
+    loadTheme();
     loadCart();
-    renderProducts();
+    fetchProductos();
     setupFormValidation();
 });
+
+function loadTheme() {
+    const savedTheme = localStorage.getItem("ts_theme");
+    const sunIcon = document.getElementById("sunIcon");
+    const moonIcon = document.getElementById("moonIcon");
+    
+    if (savedTheme === "light") {
+        document.documentElement.classList.add("light-theme");
+        if (sunIcon) sunIcon.classList.remove("hidden");
+        if (moonIcon) moonIcon.classList.add("hidden");
+    } else {
+        document.documentElement.classList.remove("light-theme");
+        if (sunIcon) sunIcon.classList.add("hidden");
+        if (moonIcon) moonIcon.classList.remove("hidden");
+    }
+}
+
+function toggleTheme() {
+    const isLight = document.documentElement.classList.toggle("light-theme");
+    localStorage.setItem("ts_theme", isLight ? "light" : "dark");
+    
+    const sunIcon = document.getElementById("sunIcon");
+    const moonIcon = document.getElementById("moonIcon");
+    
+    if (isLight) {
+        if (sunIcon) sunIcon.classList.remove("hidden");
+        if (moonIcon) moonIcon.classList.add("hidden");
+    } else {
+        if (sunIcon) sunIcon.classList.add("hidden");
+        if (moonIcon) moonIcon.classList.remove("hidden");
+    }
+}
+
+const PRODUCT_METADATA = {
+    "laptop": {
+        imagen: "imagenes/laptop.jpg",
+        categoria: "hardware",
+        descripcion: "Intel Core i7, 16GB RAM, SSD 512GB. Rendimiento excepcional para cualquier juego.",
+        etiqueta: "Más Vendido"
+    },
+    "teclado": {
+        imagen: "imagenes/teclado gamer.jpeg",
+        categoria: "perifericos",
+        descripcion: "Iluminación RGB totalmente configurable, switches mecánicos de alta durabilidad.",
+        etiqueta: "Nuevo"
+    },
+    "mouse": {
+        imagen: "imagenes/mousegamer.jpeg",
+        categoria: "perifericos",
+        descripcion: "Sensor óptico de alta precisión ideal para eSports y largas sesiones de trabajo.",
+        etiqueta: "Oferta"
+    },
+    "monitor": {
+        imagen: "imagenes/monitor.jpg",
+        categoria: "hardware",
+        descripcion: "Pantalla IPS Full HD con frecuencia de actualización optimizada para juego fluido.",
+        etiqueta: "Recomendado"
+    },
+    "audifono": {
+        imagen: "imagenes/audifono gamer.jpeg",
+        categoria: "perifericos",
+        descripcion: "Sonido envolvente 7.1 posicional, micrófono retráctil y almohadillas viscoelásticas.",
+        etiqueta: "Popular"
+    },
+    "audífonos": {
+        imagen: "imagenes/audifono gamer.jpeg",
+        categoria: "perifericos",
+        descripcion: "Sonido envolvente 7.1 posicional, micrófono retráctil y almohadillas viscoelásticas.",
+        etiqueta: "Popular"
+    }
+};
+
+async function fetchProductos() {
+    try {
+        const response = await fetch(API_PRODUCTS_URL);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        
+        productos = data.map(p => {
+            const nameLower = p.name.toLowerCase();
+            
+            // Valores por defecto en caso de no encontrar coincidencia
+            let metadata = {
+                imagen: "imagenes/default.jpg",
+                categoria: "hardware",
+                descripcion: `Dispositivo premium ${p.name}. Stock disponible: ${p.stock} unidades.`,
+                etiqueta: p.stock < 5 ? "Pocas Unidades" : "Nuevo"
+            };
+
+            // Buscar en el diccionario de metadatos estáticos
+            for (const key in PRODUCT_METADATA) {
+                if (nameLower.includes(key)) {
+                    metadata = { ...metadata, ...PRODUCT_METADATA[key] };
+                    break;
+                }
+            }
+
+            return {
+                id: p.id,
+                nombre: p.name,
+                precio: p.price,
+                stock: p.stock,
+                imagen: metadata.imagen,
+                categoria: metadata.categoria,
+                descripcion: metadata.descripcion,
+                etiqueta: metadata.etiqueta,
+                rating: 5,
+                reviews: Math.floor(Math.random() * 100) + 15
+            };
+        });
+
+        renderProducts();
+    } catch (error) {
+        console.error("Error al cargar los productos:", error);
+        showToast("Error al cargar el catálogo de productos ❌", "error");
+    }
+}
 
 function toggleMobileMenu() {
     const menu = document.getElementById("mobileMenu");
@@ -346,26 +413,92 @@ function mostrar() {
     document.getElementById("total").innerText = grandTotal.toFixed(2);
 }
 
-function pagar() {
+async function pagar() {
     if (carrito.length === 0) {
         showToast("El carrito está vacío ❌", "error");
         return;
     }
 
-    const totalPagar = document.getElementById("total").innerText;
-    document.getElementById("checkoutTotal").innerText = "$" + totalPagar;
-    document.getElementById("checkoutOrderId").innerText = "#TS-" + Math.floor(100000 + Math.random() * 900000);
+    const btnPagar = document.getElementById("btnPagar");
+    const originalBtnHTML = btnPagar ? btnPagar.innerHTML : "Pagar ahora";
     
-    toggleCarrito(false);
-    openCheckoutModal();
+    if (btnPagar) {
+        btnPagar.disabled = true;
+        btnPagar.innerHTML = `
+            <svg class="animate-spin h-5 w-5 text-white mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Procesando...
+        `;
+    }
 
-    carrito = [];
-    couponApplied = false;
-    discountMultiplier = 1.0;
-    document.getElementById("couponInput").value = "";
-    document.getElementById("couponMessage").classList.add("hidden");
-    saveCart();
-    mostrar();
+    try {
+        const createResponse = await fetch(API_BASE_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        if (!createResponse.ok) {
+            throw new Error(`No se pudo crear la orden (Status: ${createResponse.status})`);
+        }
+
+        const orderDTO = await createResponse.json();
+        const orderId = orderDTO.orderId;
+
+        for (const item of carrito) {
+            const itemResponse = await fetch(`${API_BASE_URL}/${orderId}/items`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    productoId: item.id,
+                    cantidad: item.qty
+                })
+            });
+
+            if (!itemResponse.ok) {
+                throw new Error(`Error al agregar producto: ${item.nombre} (Status: ${itemResponse.status})`);
+            }
+        }
+
+        const confirmResponse = await fetch(`${API_BASE_URL}/${orderId}/confirm`, {
+            method: "POST"
+        });
+
+        if (!confirmResponse.ok) {
+            throw new Error(`Error al confirmar la orden #${orderId} (Status: ${confirmResponse.status})`);
+        }
+
+        const totalPagar = document.getElementById("total").innerText;
+        document.getElementById("checkoutTotal").innerText = "$" + totalPagar;
+        document.getElementById("checkoutOrderId").innerText = "#TS-" + orderId;
+        
+        toggleCarrito(false);
+        openCheckoutModal();
+        showToast("¡Orden procesada y confirmada con éxito! ✔️", "success");
+
+        carrito = [];
+        couponApplied = false;
+        discountMultiplier = 1.0;
+        document.getElementById("couponInput").value = "";
+        const couponMessage = document.getElementById("couponMessage");
+        if (couponMessage) couponMessage.classList.add("hidden");
+        saveCart();
+        mostrar();
+
+    } catch (error) {
+        console.error("Error al procesar el pago:", error);
+        showToast(`Error al procesar el pago: ${error.message} ❌`, "error");
+    } finally {
+        if (btnPagar) {
+            btnPagar.disabled = false;
+            btnPagar.innerHTML = originalBtnHTML;
+        }
+    }
 }
 
 function toggleCarrito(show) {
