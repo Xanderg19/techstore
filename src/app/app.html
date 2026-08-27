@@ -1,0 +1,1203 @@
+<!-- Background Floating Circles -->
+<div class="absolute top-0 left-0 w-full overflow-hidden pointer-events-none -z-10 h-full">
+  <div class="absolute top-10 left-[10%] w-[350px] h-[350px] rounded-full bg-indigo-500/10 blur-[120px] animate-float-slow"></div>
+  <div class="absolute top-[30%] right-[10%] w-[450px] h-[450px] rounded-full bg-cyan-500/10 blur-[130px] animate-float-slower"></div>
+  <div class="absolute bottom-[20%] left-[15%] w-[400px] h-[400px] rounded-full bg-pink-500/5 blur-[120px] animate-float-slow"></div>
+</div>
+
+<!-- Header / Navbar -->
+<nav class="glass-navbar sticky top-0 w-full z-40 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      
+      <div class="flex-shrink-0 flex items-center">
+        <a href="#inicio" class="text-2xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-indigo-500 to-pink-500 bg-clip-text text-transparent flex items-center gap-2">
+          <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span>Tech<span class="text-slate-100">Store</span></span>
+        </a>
+      </div>
+
+      <div class="hidden md:flex space-x-8">
+        <a href="#inicio" class="text-slate-300 hover:text-white font-medium text-sm transition-colors relative py-2 group">
+          Inicio
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#productos" class="text-slate-300 hover:text-white font-medium text-sm transition-colors relative py-2 group">
+          Productos
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#registro" class="text-slate-300 hover:text-white font-medium text-sm transition-colors relative py-2 group">
+          Registro
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-pink-500 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#reportes" class="text-slate-300 hover:text-white font-medium text-sm transition-colors relative py-2 group">
+          Reportes
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-400 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#contacto" class="text-slate-300 hover:text-white font-medium text-sm transition-colors relative py-2 group">
+          Contacto
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button (click)="themeService.toggleTheme()" class="p-2.5 bg-brand-border/60 hover:bg-brand-border text-slate-200 hover:text-white rounded-xl border border-brand-border/80 transition-all duration-300 flex items-center justify-center" aria-label="Cambiar tema">
+          <!-- Sun Icon for Light theme -->
+          <svg [class.hidden]="!themeService.isLight()" class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+          </svg>
+          <!-- Moon Icon for Dark theme -->
+          <svg [class.hidden]="themeService.isLight()" class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button (click)="cartDrawerOpen.set(true)" class="relative p-2.5 bg-brand-border/60 hover:bg-brand-border text-slate-200 hover:text-white rounded-xl border border-brand-border/80 transition-all duration-300 flex items-center gap-2 group">
+          <svg class="w-5 h-5 text-indigo-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline text-xs font-semibold tracking-wide uppercase">Mi Carrito</span>
+          <span [class.hidden]="cartService.totalItems() === 0" class="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-pink-500 to-indigo-500 text-white rounded-full text-[10px] font-black w-5 h-5 flex items-center justify-center border-2 border-brand-deep shadow-lg">
+            {{ cartService.totalItems() }}
+          </span>
+        </button>
+
+        <button (click)="mobileMenuOpen.update(v => !v)" class="md:hidden p-2.5 bg-brand-border/60 hover:bg-brand-border text-slate-200 hover:text-white rounded-xl border border-brand-border/80 transition-all" aria-label="Abrir Menú">
+          <svg class="w-6 h-6 text-cyan-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            @if (mobileMenuOpen()) {
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            } @else {
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            }
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div [class.hidden]="!mobileMenuOpen()" class="md:hidden bg-brand-deep/95 backdrop-blur-md border-b border-brand-border/60 sticky top-20 left-0 w-full z-30 transition-all duration-300">
+  <div class="px-4 pt-2 pb-6 space-y-2">
+    <a href="#inicio" (click)="mobileMenuOpen.set(false)" class="block px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-brand-border/50 font-medium transition-all">Inicio</a>
+    <a href="#productos" (click)="mobileMenuOpen.set(false)" class="block px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-brand-border/50 font-medium transition-all">Productos</a>
+    <a href="#registro" (click)="mobileMenuOpen.set(false)" class="block px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-brand-border/50 font-medium transition-all">Registro</a>
+    <a href="#reportes" (click)="mobileMenuOpen.set(false)" class="block px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-brand-border/50 font-medium transition-all">Reportes</a>
+    <a href="#contacto" (click)="mobileMenuOpen.set(false)" class="block px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-brand-border/50 font-medium transition-all">Contacto</a>
+  </div>
+</div>
+
+<!-- Hero / Header -->
+<header class="relative overflow-hidden pt-16 pb-20 md:py-32" id="inicio">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 mb-6 tracking-wider uppercase">
+        ✨ TECNOLOGÍA SIN LÍMITES
+      </span>
+      
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-6 leading-none">
+        El futuro del hardware <br>
+        <span class="bg-gradient-to-r from-cyan-400 via-indigo-500 to-pink-500 bg-clip-text text-transparent glow-text-indigo">está a tu alcance</span>
+      </h1>
+      
+      <p class="text-base sm:text-lg text-slate-400 mb-10 leading-relaxed font-light max-w-2xl mx-auto">
+        Encuentra las mejores computadoras de alto rendimiento, periféricos diseñados para ganar y los componentes líderes del mercado.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto sm:max-w-none">
+        <a href="#productos" class="w-full sm:w-auto py-4 px-8 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold rounded-2xl shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-center flex items-center justify-center gap-2">
+          Explorar Productos
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="#registro" class="w-full sm:w-auto py-4 px-8 bg-brand-border/40 hover:bg-brand-border/80 border border-brand-border text-slate-200 hover:text-white font-bold rounded-2xl transition-all text-center">
+          Crear Cuenta
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 max-w-4xl mx-auto border-t border-brand-border/40 pt-10 px-4">
+        <div class="text-center">
+          <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400 glow-text-cyan">10k+</div>
+          <div class="text-[10px] text-slate-400 mt-1 uppercase font-extrabold tracking-widest">Clientes Satisfechos</div>
+        </div>
+        <div class="text-center border-l border-brand-border/20">
+          <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400 glow-text-indigo">24h</div>
+          <div class="text-[10px] text-slate-400 mt-1 uppercase font-extrabold tracking-widest">Envío Nacional</div>
+        </div>
+        <div class="text-center border-l border-brand-border/20">
+          <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">99.8%</div>
+          <div class="text-[10px] text-slate-400 mt-1 uppercase font-extrabold tracking-widest">Valoraciones</div>
+        </div>
+        <div class="text-center border-l border-brand-border/20">
+          <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">3 Años</div>
+          <div class="text-[10px] text-slate-400 mt-1 uppercase font-extrabold tracking-widest">Garantía Directa</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    
+    <div class="glass-panel p-6 rounded-3xl flex items-start gap-4 transition-all duration-300 glow-card-cyan">
+      <div class="p-3 bg-cyan-500/10 text-cyan-400 rounded-2xl border border-cyan-500/20 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-base">Garantía Real</h4>
+        <p class="text-xs text-slate-400 mt-1">Soporte directo de fábrica en todos los componentes.</p>
+      </div>
+    </div>
+
+    <div class="glass-panel p-6 rounded-3xl flex items-start gap-4 transition-all duration-300 glow-card-indigo">
+      <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-2xl border border-indigo-500/20 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-base">Envío Exprés</h4>
+        <p class="text-xs text-slate-400 mt-1">Recibe tus productos a domicilio en menos de 24 horas.</p>
+      </div>
+    </div>
+
+    <div class="glass-panel p-6 rounded-3xl flex items-start gap-4 transition-all duration-300 glow-card-pink">
+      <div class="p-3 bg-pink-500/10 text-pink-400 rounded-2xl border border-pink-500/20 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-base">Compra Segura</h4>
+        <p class="text-xs text-slate-400 mt-1">Pasarela segura cifrada SSL de extremo a extremo.</p>
+      </div>
+    </div>
+
+    <div class="glass-panel p-6 rounded-3xl flex items-start gap-4 transition-all duration-300 glow-card-pink">
+      <div class="p-3 bg-purple-500/10 text-purple-400 rounded-2xl border border-purple-500/20 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-base">Asesoría Técnica</h4>
+        <p class="text-xs text-slate-400 mt-1">Especialistas listos para configurar tu PC Ideal.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Main Sections -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32 pb-32">
+
+  <!-- Catalog Section -->
+  <section id="productos" class="scroll-mt-24">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Productos Destacados</h2>
+      <p class="text-slate-400 text-sm">Equípate con lo mejor en tecnología y lleva tu Setup al siguiente nivel.</p>
+      <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <!-- Filters Toolbar -->
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-6 mb-12 bg-brand-card/40 border border-brand-border/60 p-6 rounded-3xl backdrop-blur-md">
+      
+      <div class="relative w-full lg:max-w-md">
+        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 pointer-events-none">
+          <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </span>
+        <input type="text" 
+               [ngModel]="searchWord()" 
+               (ngModelChange)="searchWord.set($event)"
+               placeholder="Buscar periféricos, hardware..." 
+               class="w-full pl-11 pr-4 py-3 bg-brand-deep/80 border border-brand-border hover:border-brand-border/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white rounded-xl placeholder-slate-500 outline-none transition-all duration-300 text-sm">
+      </div>
+
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-4 w-full lg:w-auto">
+        <div class="flex flex-wrap gap-2.5 justify-center w-full lg:w-auto">
+          <button (click)="activeCategory.set('todos')" 
+                  [class]="activeCategory() === 'todos' ? 'px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/15 transition-all text-sm' : 'px-5 py-2.5 bg-brand-border/40 hover:bg-brand-border text-slate-300 hover:text-white border border-brand-border rounded-xl transition-all text-sm'">
+            Todos
+          </button>
+          <button (click)="activeCategory.set('hardware')" 
+                  [class]="activeCategory() === 'hardware' ? 'px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/15 transition-all text-sm' : 'px-5 py-2.5 bg-brand-border/40 hover:bg-brand-border text-slate-300 hover:text-white border border-brand-border rounded-xl transition-all text-sm'">
+            Hardware
+          </button>
+          <button (click)="activeCategory.set('perifericos')" 
+                  [class]="activeCategory() === 'perifericos' ? 'px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/15 transition-all text-sm' : 'px-5 py-2.5 bg-brand-border/40 hover:bg-brand-border text-slate-300 hover:text-white border border-brand-border rounded-xl transition-all text-sm'">
+            Periféricos
+          </button>
+        </div>
+
+        <div class="relative w-full sm:w-48 lg:w-auto shrink-0">
+          <select [ngModel]="activeSort()" 
+                  (ngModelChange)="activeSort.set($event)"
+                  class="w-full lg:w-auto px-4 py-2.5 bg-brand-deep/80 border border-brand-border hover:border-brand-border/80 focus:border-indigo-500 text-slate-300 text-sm rounded-xl outline-none transition-all duration-300 cursor-pointer appearance-none pr-10">
+            <option value="defecto">Ordenar por: Defecto</option>
+            <option value="precio-asc">Precio: Menor a Mayor</option>
+            <option value="precio-desc">Precio: Mayor a Menor</option>
+            <option value="rating-desc">Valoración: Mayor primero</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-indigo-400">
+            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (p of filteredProducts(); track p.id) {
+        <div class="glass-panel rounded-3xl overflow-hidden shadow-xl border border-brand-border/60 hover:border-indigo-500/50 hover:shadow-indigo-500/5 transition-all duration-300 group flex flex-col h-full">
+          <div class="relative overflow-hidden aspect-video bg-brand-deep border-b border-brand-border/50">
+            <img [src]="p.imagen" [alt]="p.nombre" class="w-full h-full object-cover image-zoom-hover">
+            <span class="absolute top-4 left-4 px-3 py-1 text-white font-bold text-[10px] uppercase rounded-full tracking-wider shadow-lg"
+                  [class.bg-emerald-500]="p.etiqueta === 'Nuevo'"
+                  [class.bg-pink-500]="p.etiqueta === 'Oferta'"
+                  [class.bg-purple-500]="p.etiqueta === 'Popular'"
+                  [class.bg-cyan-500]="p.etiqueta === 'Recomendado'"
+                  [class.bg-indigo-500]="p.etiqueta !== 'Nuevo' && p.etiqueta !== 'Oferta' && p.etiqueta !== 'Popular' && p.etiqueta !== 'Recomendado'">
+              {{ p.etiqueta }}
+            </span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex items-center gap-1.5 mb-2">
+              <div class="flex">
+                @for (star of [0, 1, 2, 3, 4]; track star) {
+                  <svg [class.text-amber-400]="star < p.rating" [class.text-slate-600]="star >= p.rating" class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                }
+              </div>
+              <span class="text-xs text-slate-500 font-medium">({{ p.reviews }})</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">{{ p.nombre }}</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">{{ p.descripcion }}</p>
+            <div class="flex items-center justify-between mt-auto">
+              <div>
+                <span class="text-xs text-slate-500 block uppercase font-semibold">Precio</span>
+                <span class="text-2xl font-black text-white">${{ p.precio }}</span>
+              </div>
+              <button (click)="agregarAlCarrito(p)" class="py-3 px-5 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold text-sm rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-indigo-600/20 group-hover:bg-gradient-to-r group-hover:from-indigo-500 group-hover:to-purple-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-span-full text-center py-20 bg-brand-card/25 border border-brand-border/40 rounded-3xl">
+          <svg class="w-16 h-16 mx-auto mb-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <p class="text-slate-400 font-medium">No se encontraron productos coincidentes.</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Registration Section -->
+  <section id="registro" class="scroll-mt-24">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Registro de Clientes</h2>
+      <p class="text-slate-400 text-sm">Regístrate para guardar tu historial, obtener descuentos especiales y realizar compras rápidas.</p>
+      <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-pink-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+        <div class="glass-panel p-8 rounded-3xl border border-brand-border/60 relative overflow-hidden">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+          <h4 class="text-lg font-bold text-white mb-4">Club TechStore</h4>
+          <ul class="space-y-4 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Acceso temprano a lanzamientos de hardware exclusivo.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-indigo-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Soporte técnico preferente en el armado de tu PC.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-pink-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Cupón de bienvenida <strong>WELCOME10</strong> (10% descuento).</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-8">
+        <div class="glass-panel p-8 rounded-3xl border border-brand-border/60">
+          <form id="formRegistro" (submit)="$event.preventDefault(); registrarCliente();" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div>
+              <label for="nombre" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Nombre Completo</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500">
+                  <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </span>
+                <input type="text" id="nombre" 
+                       [ngModel]="regNombre()" 
+                       (ngModelChange)="regNombre.set($event)"
+                       placeholder="Juan Pérez" 
+                       [class]="regNombre().length > 0 && regNombre().trim().length < 3 ? 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-pink-500/50 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300' : (regNombre().trim().length >= 3 ? 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-emerald-500/50 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300' : 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-brand-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300')"
+                       name="regNombre">
+              </div>
+              <span [class.hidden]="regNombre().length === 0 || regNombre().trim().length >= 3" class="text-[11px] text-pink-500 mt-1 block">El nombre debe tener al menos 3 caracteres.</span>
+            </div>
+
+            <div>
+              <label for="correo" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Correo Electrónico</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500">
+                  <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+                <input type="email" id="correo" 
+                       [ngModel]="regCorreo()" 
+                       (ngModelChange)="regCorreo.set($event)"
+                       placeholder="juan@correo.com" 
+                       [class]="regCorreo().length > 0 && !regCorreo().includes('@') ? 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-pink-500/50 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300' : (regCorreo().length > 5 ? 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-emerald-500/50 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300' : 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-brand-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300')"
+                       name="regCorreo">
+              </div>
+              <span [class.hidden]="regCorreo().length === 0 || regCorreo().includes('@')" class="text-[11px] text-pink-500 mt-1 block">Ingrese un correo electrónico válido.</span>
+            </div>
+
+            <div>
+              <label for="telefono" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Teléfono de Contacto</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500">
+                  <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </span>
+                <input type="tel" id="telefono" 
+                       [ngModel]="regTelefono()" 
+                       (ngModelChange)="regTelefono.set($event)"
+                       placeholder="+503 7777-7777" 
+                       [class]="regTelefono().length > 0 && regTelefono().trim().length < 7 ? 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-pink-500/50 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300' : (regTelefono().trim().length >= 7 ? 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-emerald-500/50 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300' : 'w-full pl-11 pr-4 py-3 bg-brand-deep border border-brand-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300')"
+                       name="regTelefono">
+              </div>
+              <span [class.hidden]="regTelefono().length === 0 || regTelefono().trim().length >= 7" class="text-[11px] text-pink-500 mt-1 block">El teléfono debe tener formato válido.</span>
+            </div>
+
+            <div>
+              <label for="password" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Contraseña</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500">
+                  <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </span>
+                <input type="password" id="password" 
+                       [ngModel]="regPassword()" 
+                       (ngModelChange)="regPassword.set($event)"
+                       placeholder="••••••••" 
+                       class="w-full pl-11 pr-4 py-3 bg-brand-deep border border-brand-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white rounded-xl placeholder-slate-600 outline-none transition-all duration-300"
+                       name="regPassword">
+              </div>
+              
+              <!-- Password Strength Bar -->
+              @if (regPassword().length > 0) {
+                <div id="strengthContainer" class="mt-2">
+                  <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div [style.width]="passwordStrength() === 1 ? '25%' : (passwordStrength() === 2 || passwordStrength() === 3 ? '60%' : '100%')" 
+                         [class.bg-pink-500]="passwordStrength() <= 1"
+                         [class.bg-amber-500]="passwordStrength() === 2 || passwordStrength() === 3"
+                         [class.bg-emerald-500]="passwordStrength() >= 4"
+                         class="h-full transition-all duration-300"></div>
+                  </div>
+                  <p class="text-[10px] font-bold mt-1"
+                     [class.text-pink-500]="passwordStrength() <= 1"
+                     [class.text-amber-500]="passwordStrength() === 2 || passwordStrength() === 3"
+                     [class.text-emerald-500]="passwordStrength() >= 4">
+                    @if (passwordStrength() <= 1) { Contraseña débil ⚠️ }
+                    @else if (passwordStrength() === 2 || passwordStrength() === 3) { Contraseña moderada ⚙️ }
+                    @else { Contraseña fuerte 💪 }
+                  </p>
+                </div>
+              }
+            </div>
+
+            <div class="col-span-full flex flex-col sm:flex-row items-center gap-4 mt-4">
+              <button type="submit" 
+                      class="w-full sm:w-auto py-3.5 px-6 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 active:scale-95 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2 text-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                Registrarse
+              </button>
+              <button type="button" 
+                      (click)="showUsuariosTable.set(!showUsuariosTable())" 
+                      class="w-full sm:w-auto py-3.5 px-6 bg-brand-border/40 hover:bg-brand-border border border-brand-border text-slate-300 hover:text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-sm">
+                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                {{ showUsuariosTable() ? 'Ocultar clientes' : 'Ver clientes registrados' }}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registered Clients Table -->
+        @if (showUsuariosTable()) {
+          <div id="tablaUsuarios" class="transition-all duration-300">
+            @if (usuarios().length === 0) {
+              <div class="text-center p-8 bg-brand-card/50 border border-brand-border/60 rounded-3xl mt-6">
+                <p class="text-slate-400 text-sm">No hay clientes registrados en el sistema.</p>
+              </div>
+            } @else {
+              <div class="bg-brand-card border border-brand-border/65 rounded-3xl shadow-xl mt-6 overflow-hidden">
+                <div class="p-6 border-b border-brand-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div>
+                    <h3 class="text-base font-bold text-white">Clientes Registrados</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">{{ usuarios().length }} clientes en total</p>
+                  </div>
+                  
+                  <div class="relative w-full sm:max-w-xs">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 pointer-events-none">
+                      <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                      </svg>
+                    </span>
+                    <input type="text" 
+                           [ngModel]="filterUsuarioWord()" 
+                           (ngModelChange)="filterUsuarioWord.set($event)"
+                           placeholder="Buscar cliente..." 
+                           class="w-full pl-9 pr-4 py-2 bg-brand-deep border border-brand-border hover:border-brand-border/80 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-white rounded-lg placeholder-slate-600 outline-none transition-all text-xs">
+                  </div>
+                </div>
+
+                @if (filteredUsuarios().length === 0) {
+                  <div class="text-center p-8 bg-brand-card">
+                    <p class="text-slate-400 text-xs">No se encontraron clientes coincidentes.</p>
+                  </div>
+                } @else {
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[500px]">
+                      <thead>
+                        <tr class="bg-brand-border/30 text-slate-400 text-xs uppercase tracking-wider font-bold border-b border-brand-border/40">
+                          <th class="p-4">Nombre</th>
+                          <th class="p-4">Correo</th>
+                          <th class="p-4">Teléfono</th>
+                          <th class="p-4 text-center">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-brand-border/30 text-slate-300 text-sm">
+                        @for (u of filteredUsuarios(); track u.originalIndex) {
+                          <tr class="hover:bg-brand-border/20 transition-colors">
+                            <td class="p-4 font-semibold text-white">{{ u.nombre }}</td>
+                            <td class="p-4 text-slate-400">{{ u.correo }}</td>
+                            <td class="p-4 font-mono text-xs text-slate-400">{{ u.telefono }}</td>
+                            <td class="p-4 text-center">
+                              <div class="flex items-center justify-center gap-2">
+                                <button (click)="editarClienteTrigger(u.originalIndex)" class="p-2 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500 hover:text-white rounded-xl border border-cyan-500/20 transition-all" title="Editar cliente">
+                                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </button>
+                                <button (click)="eliminarUsuario(u.originalIndex)" class="p-2 bg-pink-500/10 text-pink-400 hover:bg-pink-500 hover:text-white rounded-xl border border-pink-500/20 transition-all" title="Eliminar cliente">
+                                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section id="reportes" class="scroll-mt-24 mt-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Reportes</h2>
+      <p class="text-slate-400 text-sm">Clientes, ingresos y egresos con totales, tabla detallada y exportación a PDF.</p>
+      <div class="w-24 h-1 bg-gradient-to-r from-emerald-400 to-cyan-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+        <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Ingresos</p>
+        <p class="text-2xl font-black text-emerald-300 mt-1">${{ financeService.totalIngresos() | number:'1.2-2' }}</p>
+      </div>
+      <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+        <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Egresos</p>
+        <p class="text-2xl font-black text-pink-300 mt-1">${{ financeService.totalEgresos() | number:'1.2-2' }}</p>
+      </div>
+      <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+        <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Saldo</p>
+        <p class="text-2xl font-black mt-1" [class.text-cyan-300]="financeService.saldo() >= 0" [class.text-pink-400]="financeService.saldo() < 0">${{ financeService.saldo() | number:'1.2-2' }}</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-8">
+      <button type="button" (click)="reportTab.set('clientes')"
+              [class]="reportTab() === 'clientes' ? 'py-2.5 px-4 rounded-xl text-xs font-bold bg-indigo-500 text-white' : 'py-2.5 px-4 rounded-xl text-xs font-bold bg-brand-border/40 text-slate-300 border border-brand-border'">
+        Clientes
+      </button>
+      <button type="button" (click)="reportTab.set('ingresos')"
+              [class]="reportTab() === 'ingresos' ? 'py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-500 text-white' : 'py-2.5 px-4 rounded-xl text-xs font-bold bg-brand-border/40 text-slate-300 border border-brand-border'">
+        Ingresos
+      </button>
+      <button type="button" (click)="reportTab.set('egresos')"
+              [class]="reportTab() === 'egresos' ? 'py-2.5 px-4 rounded-xl text-xs font-bold bg-pink-500 text-white' : 'py-2.5 px-4 rounded-xl text-xs font-bold bg-brand-border/40 text-slate-300 border border-brand-border'">
+        Egresos
+      </button>
+    </div>
+
+    @if (reportTab() === 'clientes') {
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Total registrados</p>
+          <p class="text-3xl font-black text-white mt-1">{{ reporteStats().total }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">En esta tabla</p>
+          <p class="text-3xl font-black text-cyan-300 mt-1">{{ reporteStats().coincidencias }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Dominios de correo</p>
+          <p class="text-3xl font-black text-indigo-300 mt-1">{{ reporteStats().dominiosUnicos }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Con teléfono</p>
+          <p class="text-3xl font-black text-emerald-300 mt-1">{{ reporteStats().conTelefono }}</p>
+        </div>
+      </div>
+
+      <div class="bg-brand-card border border-brand-border/65 rounded-3xl shadow-xl overflow-hidden">
+        <div class="p-6 border-b border-brand-border/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-white">Detalle de clientes</h3>
+            <p class="text-xs text-slate-400 mt-0.5">El PDF exporta las filas visibles según el filtro actual.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <div class="relative w-full sm:w-64">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 pointer-events-none">
+                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </span>
+              <input type="text"
+                     [ngModel]="reportClienteWord()"
+                     (ngModelChange)="reportClienteWord.set($event)"
+                     name="reportClienteWord"
+                     placeholder="Buscar nombre, correo o teléfono..."
+                     class="w-full pl-9 pr-4 py-2 bg-brand-deep border border-brand-border focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-white rounded-lg placeholder-slate-600 outline-none transition-all text-xs">
+            </div>
+            <select [ngModel]="reportSort()"
+                    (ngModelChange)="setReportSort($event)"
+                    name="reportSort"
+                    class="py-2 px-3 bg-brand-deep border border-brand-border text-slate-200 rounded-lg text-xs outline-none focus:border-indigo-500">
+              <option value="nombre">Orden: nombre</option>
+              <option value="correo">Orden: correo</option>
+              <option value="reciente">Orden: más reciente</option>
+            </select>
+            <button type="button"
+                    (click)="exportarReporteClientesPdf()"
+                    class="py-2.5 px-4 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+              Exportar PDF
+            </button>
+          </div>
+        </div>
+
+        @if (usuarios().length === 0) {
+          <div class="text-center p-10">
+            <p class="text-slate-400 text-sm">No hay clientes registrados. Agrégalos en Registro para ver el reporte.</p>
+          </div>
+        } @else if (reporteClientes().length === 0) {
+          <div class="text-center p-10">
+            <p class="text-slate-400 text-sm">Ningún cliente coincide con el filtro.</p>
+          </div>
+        } @else {
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-brand-border/30 text-slate-400 text-xs uppercase tracking-wider font-bold border-b border-brand-border/40">
+                  <th class="p-4">#</th>
+                  <th class="p-4">Nombre</th>
+                  <th class="p-4">Correo</th>
+                  <th class="p-4">Teléfono</th>
+                  <th class="p-4">Dominio</th>
+                  <th class="p-4">Registro</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-border/30 text-slate-300 text-sm">
+                @for (u of reporteClientes(); track u.originalIndex; let i = $index) {
+                  <tr class="hover:bg-brand-border/20 transition-colors">
+                    <td class="p-4 text-slate-500 font-mono text-xs">{{ i + 1 }}</td>
+                    <td class="p-4 font-semibold text-white">{{ u.nombre }}</td>
+                    <td class="p-4 text-slate-400">{{ u.correo }}</td>
+                    <td class="p-4 font-mono text-xs text-slate-400">{{ u.telefono }}</td>
+                    <td class="p-4 text-cyan-300/90 text-xs">{{ clientReportService.emailDomain(u.correo) }}</td>
+                    <td class="p-4 text-slate-400 text-xs">{{ clientReportService.formatDate(u.createdAt) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    @if (reportTab() === 'ingresos') {
+      <form (submit)="$event.preventDefault(); registrarIngresoManual();" class="glass-panel rounded-3xl p-5 border border-brand-border/60 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-6">
+          <label class="block text-[10px] uppercase tracking-widest font-extrabold text-slate-400 mb-2">Concepto</label>
+          <input type="text" [ngModel]="ingConcepto()" (ngModelChange)="ingConcepto.set($event)" name="ingConcepto" placeholder="Pago extra, reembolso recibido..."
+                 class="w-full px-4 py-2.5 bg-brand-deep border border-brand-border focus:border-emerald-500 text-white rounded-xl placeholder-slate-600 outline-none text-sm">
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-[10px] uppercase tracking-widest font-extrabold text-slate-400 mb-2">Monto</label>
+          <input type="number" min="0.01" step="0.01" [ngModel]="ingMonto()" (ngModelChange)="ingMonto.set($event)" name="ingMonto" placeholder="0.00"
+                 class="w-full px-4 py-2.5 bg-brand-deep border border-brand-border focus:border-emerald-500 text-white rounded-xl placeholder-slate-600 outline-none text-sm">
+        </div>
+        <div class="md:col-span-3 flex items-end">
+          <button type="submit" class="w-full py-2.5 px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs">Registrar ingreso</button>
+        </div>
+      </form>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Registros</p>
+          <p class="text-3xl font-black text-white mt-1">{{ reporteIngresoStats().registros }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">En esta tabla</p>
+          <p class="text-3xl font-black text-cyan-300 mt-1">{{ reporteIngresoStats().coincidencias }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Total</p>
+          <p class="text-3xl font-black text-emerald-300 mt-1">${{ reporteIngresoStats().total | number:'1.2-2' }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Promedio</p>
+          <p class="text-3xl font-black text-indigo-300 mt-1">${{ reporteIngresoStats().promedio | number:'1.2-2' }}</p>
+        </div>
+      </div>
+
+      <div class="bg-brand-card border border-brand-border/65 rounded-3xl shadow-xl overflow-hidden">
+        <div class="p-6 border-b border-brand-border/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-white">Detalle de ingresos</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Las ventas confirmadas se agregan solas. También puedes registrar ingresos manuales.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <input type="text" [ngModel]="reportIngresoWord()" (ngModelChange)="reportIngresoWord.set($event)" name="reportIngresoWord" placeholder="Buscar concepto, origen o referencia..."
+                   class="w-full sm:w-64 px-4 py-2 bg-brand-deep border border-brand-border focus:border-cyan-500 text-white rounded-lg placeholder-slate-600 outline-none text-xs">
+            <select [ngModel]="reportIngresoSort()" (ngModelChange)="setReportIngresoSort($event)" name="reportIngresoSort"
+                    class="py-2 px-3 bg-brand-deep border border-brand-border text-slate-200 rounded-lg text-xs outline-none">
+              <option value="reciente">Orden: más reciente</option>
+              <option value="monto">Orden: mayor monto</option>
+            </select>
+            <button type="button" (click)="exportarReporteIngresosPdf()"
+                    class="py-2.5 px-4 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-bold rounded-xl text-xs">
+              Exportar PDF
+            </button>
+          </div>
+        </div>
+
+        @if (financeService.ingresos().length === 0) {
+          <div class="text-center p-10">
+            <p class="text-slate-400 text-sm">Aún no hay ingresos. Completa una venta o registra uno manualmente.</p>
+          </div>
+        } @else if (reporteIngresos().length === 0) {
+          <div class="text-center p-10">
+            <p class="text-slate-400 text-sm">Ningún ingreso coincide con el filtro.</p>
+          </div>
+        } @else {
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="bg-brand-border/30 text-slate-400 text-xs uppercase tracking-wider font-bold border-b border-brand-border/40">
+                  <th class="p-4">#</th>
+                  <th class="p-4">Fecha</th>
+                  <th class="p-4">Concepto</th>
+                  <th class="p-4">Origen</th>
+                  <th class="p-4">Referencia</th>
+                  <th class="p-4 text-right">Monto</th>
+                  <th class="p-4"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-border/30 text-slate-300 text-sm">
+                @for (row of reporteIngresos(); track row.id; let i = $index) {
+                  <tr class="hover:bg-brand-border/20 transition-colors">
+                    <td class="p-4 text-slate-500 font-mono text-xs">{{ i + 1 }}</td>
+                    <td class="p-4 text-slate-400 text-xs">{{ financeReportService.formatDate(row.fecha) }}</td>
+                    <td class="p-4 font-semibold text-white">{{ row.concepto }}</td>
+                    <td class="p-4 text-emerald-300 text-xs">{{ financeReportService.etiquetaOrigen(row.origen) }}</td>
+                    <td class="p-4 font-mono text-xs text-slate-400">{{ row.referencia || '—' }}</td>
+                    <td class="p-4 text-right font-bold text-emerald-300">${{ row.monto | number:'1.2-2' }}</td>
+                    <td class="p-4 text-right">
+                      <button type="button" (click)="eliminarIngreso(row.id)" class="text-[11px] text-pink-400 hover:text-pink-300">Eliminar</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    @if (reportTab() === 'egresos') {
+      <form (submit)="$event.preventDefault(); registrarEgreso();" class="glass-panel rounded-3xl p-5 border border-brand-border/60 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5">
+          <label class="block text-[10px] uppercase tracking-widest font-extrabold text-slate-400 mb-2">Concepto</label>
+          <input type="text" [ngModel]="egrConcepto()" (ngModelChange)="egrConcepto.set($event)" name="egrConcepto" placeholder="Compra de inventario, alquiler..."
+                 class="w-full px-4 py-2.5 bg-brand-deep border border-brand-border focus:border-pink-500 text-white rounded-xl placeholder-slate-600 outline-none text-sm">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] uppercase tracking-widest font-extrabold text-slate-400 mb-2">Monto</label>
+          <input type="number" min="0.01" step="0.01" [ngModel]="egrMonto()" (ngModelChange)="egrMonto.set($event)" name="egrMonto" placeholder="0.00"
+                 class="w-full px-4 py-2.5 bg-brand-deep border border-brand-border focus:border-pink-500 text-white rounded-xl placeholder-slate-600 outline-none text-sm">
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-[10px] uppercase tracking-widest font-extrabold text-slate-400 mb-2">Categoría</label>
+          <select [ngModel]="egrCategoria()" (ngModelChange)="setEgresoCategoria($event)" name="egrCategoria"
+                  class="w-full py-2.5 px-3 bg-brand-deep border border-brand-border text-slate-200 rounded-xl text-sm outline-none">
+            <option value="inventario">Inventario</option>
+            <option value="operacion">Operación</option>
+            <option value="marketing">Marketing</option>
+            <option value="servicios">Servicios</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="md:col-span-2 flex items-end">
+          <button type="submit" class="w-full py-2.5 px-4 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-xl text-xs">Registrar egreso</button>
+        </div>
+      </form>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Registros</p>
+          <p class="text-3xl font-black text-white mt-1">{{ reporteEgresoStats().registros }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">En esta tabla</p>
+          <p class="text-3xl font-black text-cyan-300 mt-1">{{ reporteEgresoStats().coincidencias }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Total</p>
+          <p class="text-3xl font-black text-pink-300 mt-1">${{ reporteEgresoStats().total | number:'1.2-2' }}</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border border-brand-border/60">
+          <p class="text-[10px] uppercase tracking-widest font-extrabold text-slate-400">Promedio</p>
+          <p class="text-3xl font-black text-indigo-300 mt-1">${{ reporteEgresoStats().promedio | number:'1.2-2' }}</p>
+        </div>
+      </div>
+
+      <div class="bg-brand-card border border-brand-border/65 rounded-3xl shadow-xl overflow-hidden">
+        <div class="p-6 border-b border-brand-border/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-white">Detalle de egresos</h3>
+            <p class="text-xs text-slate-400 mt-0.5">El PDF exporta las filas visibles según el filtro actual.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <input type="text" [ngModel]="reportEgresoWord()" (ngModelChange)="reportEgresoWord.set($event)" name="reportEgresoWord" placeholder="Buscar concepto o categoría..."
+                   class="w-full sm:w-64 px-4 py-2 bg-brand-deep border border-brand-border focus:border-cyan-500 text-white rounded-lg placeholder-slate-600 outline-none text-xs">
+            <select [ngModel]="reportEgresoSort()" (ngModelChange)="setReportEgresoSort($event)" name="reportEgresoSort"
+                    class="py-2 px-3 bg-brand-deep border border-brand-border text-slate-200 rounded-lg text-xs outline-none">
+              <option value="reciente">Orden: más reciente</option>
+              <option value="monto">Orden: mayor monto</option>
+            </select>
+            <button type="button" (click)="exportarReporteEgresosPdf()"
+                    class="py-2.5 px-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold rounded-xl text-xs">
+              Exportar PDF
+            </button>
+          </div>
+        </div>
+
+        @if (financeService.egresos().length === 0) {
+          <div class="text-center p-10">
+            <p class="text-slate-400 text-sm">Aún no hay egresos. Registra un gasto para verlo en el reporte.</p>
+          </div>
+        } @else if (reporteEgresos().length === 0) {
+          <div class="text-center p-10">
+            <p class="text-slate-400 text-sm">Ningún egreso coincide con el filtro.</p>
+          </div>
+        } @else {
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-brand-border/30 text-slate-400 text-xs uppercase tracking-wider font-bold border-b border-brand-border/40">
+                  <th class="p-4">#</th>
+                  <th class="p-4">Fecha</th>
+                  <th class="p-4">Concepto</th>
+                  <th class="p-4">Categoría</th>
+                  <th class="p-4 text-right">Monto</th>
+                  <th class="p-4"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-border/30 text-slate-300 text-sm">
+                @for (row of reporteEgresos(); track row.id; let i = $index) {
+                  <tr class="hover:bg-brand-border/20 transition-colors">
+                    <td class="p-4 text-slate-500 font-mono text-xs">{{ i + 1 }}</td>
+                    <td class="p-4 text-slate-400 text-xs">{{ financeReportService.formatDate(row.fecha) }}</td>
+                    <td class="p-4 font-semibold text-white">{{ row.concepto }}</td>
+                    <td class="p-4 text-pink-300 text-xs">{{ financeReportService.etiquetaCategoria(row.categoria) }}</td>
+                    <td class="p-4 text-right font-bold text-pink-300">${{ row.monto | number:'1.2-2' }}</td>
+                    <td class="p-4 text-right">
+                      <button type="button" (click)="eliminarEgreso(row.id)" class="text-[11px] text-pink-400 hover:text-pink-300">Eliminar</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contacto" class="scroll-mt-24">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Contacto</h2>
+      <p class="text-slate-400 text-sm">¿Tienes alguna pregunta sobre nuestros componentes o políticas? Escríbenos.</p>
+      <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <div class="lg:col-span-4 space-y-4">
+        <div class="glass-panel p-6 rounded-3xl border border-brand-border/60 flex items-center gap-4 transition-all duration-300 glow-card-cyan">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm">Correo Electrónico</h4>
+            <a href="mailto:info@techstore.com" class="text-slate-400 hover:text-cyan-400 text-xs transition-colors">info@techstore.com</a>
+          </div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-3xl border border-brand-border/60 flex items-center gap-4 transition-all duration-300 glow-card-indigo">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm">Teléfono</h4>
+            <a href="tel:22222222" class="text-slate-400 hover:text-indigo-400 text-xs transition-colors">+(503) 2222-2222</a>
+          </div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-3xl border border-brand-border/60 flex items-center gap-4 transition-all duration-300 glow-card-pink">
+          <div class="w-12 h-12 rounded-2xl bg-pink-500/10 text-pink-400 border border-pink-500/20 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm">Ubicación</h4>
+            <p class="text-slate-400 text-xs">San Salvador, El Salvador</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="glass-panel p-8 rounded-3xl border border-brand-border/60">
+          <h4 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            Envíanos un mensaje
+          </h4>
+          <form id="formContacto" (submit)="$event.preventDefault(); enviarMensaje();" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactNombre" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tu Nombre</label>
+                <input type="text" id="contactNombre" 
+                       [ngModel]="contactNombre()" 
+                       (ngModelChange)="contactNombre.set($event)"
+                       placeholder="Juan" required 
+                       class="w-full px-4 py-3 bg-brand-deep border border-brand-border focus:border-purple-500 focus:ring-1 focus:ring-purple-500 text-white rounded-xl outline-none transition-all"
+                       name="contactNombre">
+              </div>
+              <div>
+                <label for="contactCorreo" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tu Correo</label>
+                <input type="email" id="contactCorreo" 
+                       [ngModel]="contactCorreo()" 
+                       (ngModelChange)="contactCorreo.set($event)"
+                       placeholder="juan@correo.com" required 
+                       class="w-full px-4 py-3 bg-brand-deep border border-brand-border focus:border-purple-500 focus:ring-1 focus:ring-purple-500 text-white rounded-xl outline-none transition-all"
+                       name="contactCorreo">
+              </div>
+            </div>
+            <div>
+              <label for="contactMensaje" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Mensaje</label>
+              <textarea id="contactMensaje" rows="4" 
+                        [ngModel]="contactMensaje()" 
+                        (ngModelChange)="contactMensaje.set($event)"
+                        placeholder="¿En qué te podemos ayudar?" required 
+                        class="w-full px-4 py-3 bg-brand-deep border border-brand-border focus:border-purple-500 focus:ring-1 focus:ring-purple-500 text-white rounded-xl outline-none transition-all resize-none"
+                        name="contactMensaje"></textarea>
+            </div>
+            <button type="submit" class="py-3.5 px-6 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 active:scale-95 text-white font-bold rounded-xl transition-all shadow-lg shadow-purple-500/15 flex items-center gap-2 text-sm ml-auto">
+              Enviar mensaje
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Carrito Drawer -->
+<div [class.pointer-events-none]="!cartDrawerOpen()" class="fixed inset-0 z-50 overflow-hidden transition-all duration-300">
+  <div (click)="cartDrawerOpen.set(false)" 
+       [class.opacity-100]="cartDrawerOpen()"
+       [class.opacity-0]="!cartDrawerOpen()"
+       [class.hidden]="!cartDrawerOpen()"
+       class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-300 pointer-events-auto"></div>
+  
+  <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+    <div [class.translate-x-0]="cartDrawerOpen()"
+         [class.translate-x-full]="!cartDrawerOpen()"
+         class="w-screen max-w-md bg-brand-card border-l border-brand-border p-6 flex flex-col shadow-2xl transition-transform duration-300 ease-in-out pointer-events-auto">
+      
+      <div class="flex items-center justify-between border-b border-brand-border/60 pb-5">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          Tu Carrito
+        </h2>
+        <button (click)="cartDrawerOpen.set(false)" class="text-slate-400 hover:text-white transition-colors p-2 hover:bg-brand-border rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Cart Item List -->
+      <div class="flex-1 py-6 overflow-y-auto space-y-4">
+        @for (item of cartService.carrito(); track item.id; let idx = $index) {
+          <div class="flex items-center gap-4 bg-brand-card/50 border border-brand-border/40 p-3 rounded-2xl hover:border-indigo-500/30 hover:bg-brand-card transition-all group">
+            <img [src]="item.imagen" class="w-14 h-14 object-cover rounded-xl border border-brand-border/50 shrink-0" [alt]="item.nombre">
+            <div class="flex-grow min-w-0">
+              <h4 class="text-sm font-bold text-white truncate">{{ item.nombre }}</h4>
+              <p class="text-xs text-cyan-400 font-semibold">${{ item.precio }}</p>
+              
+              <div class="flex items-center gap-2 mt-1">
+                <button (click)="cambiarCantidadCarrito(idx, -1)" class="w-5 h-5 bg-brand-border hover:bg-brand-border/80 text-white rounded flex items-center justify-center text-xs transition-colors">-</button>
+                <span class="text-xs font-bold text-slate-300 w-4 text-center">{{ item.qty }}</span>
+                <button (click)="cambiarCantidadCarrito(idx, 1)" class="w-5 h-5 bg-brand-border hover:bg-brand-border/80 text-white rounded flex items-center justify-center text-xs transition-colors">+</button>
+              </div>
+            </div>
+            <div class="text-right shrink-0 flex flex-col items-end gap-2">
+              <span class="text-sm font-extrabold text-white">${{ item.precio * item.qty }}</span>
+              <button (click)="eliminarDelCarrito(idx, item.nombre)" class="p-1.5 text-slate-500 hover:text-pink-500 hover:bg-pink-500/10 rounded-lg transition-all" title="Eliminar artículo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="flex flex-col items-center justify-center h-64 text-slate-500">
+            <svg class="w-16 h-16 mb-4 opacity-30 text-indigo-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <p class="text-sm font-medium">Tu carrito está vacío</p>
+          </div>
+        }
+      </div>
+
+      <div class="border-t border-brand-border/60 pt-5 space-y-4">
+        
+        <div class="bg-brand-deep border border-brand-border p-3 rounded-2xl flex items-center justify-between gap-2">
+          <input type="text" 
+                 [ngModel]="couponInputText()" 
+                 (ngModelChange)="couponInputText.set($event)"
+                 placeholder="Código de descuento" 
+                 class="bg-transparent text-sm text-white border-none outline-none pl-2 flex-grow placeholder-slate-600 uppercase">
+          <button (click)="aplicarCupon()" class="py-1.5 px-3 bg-brand-border text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-700 rounded-lg transition-colors">
+            Aplicar
+          </button>
+        </div>
+
+        @if (cartService.couponApplied()) {
+          <div class="text-xs font-bold mt-1 px-1 text-emerald-400">
+            ¡Cupón WELCOME10 aplicado! 10% de descuento.
+          </div>
+        }
+
+        <div class="space-y-2 text-sm text-slate-400 pt-2">
+          <div class="flex justify-between">
+            <span>Subtotal:</span>
+            <span class="text-white">${{ cartService.subtotal() | number:'1.2-2' }}</span>
+          </div>
+          @if (cartService.couponApplied()) {
+            <div class="flex justify-between text-emerald-400 font-semibold">
+              <span>Descuento (10%):</span>
+              <span>-${{ cartService.discount() | number:'1.2-2' }}</span>
+            </div>
+          }
+          <div class="flex justify-between">
+            <span>Envío:</span>
+            <span class="text-white font-medium">
+              {{ cartService.shipping() === 0 ? 'Gratis' : ('$' + (cartService.shipping() | number:'1.2-2')) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-baseline border-t border-brand-border/40 pt-4">
+          <span class="text-slate-300 font-bold text-base">Total:</span>
+          <span class="text-2xl font-black text-white">${{ cartService.grandTotal() | number:'1.2-2' }}</span>
+        </div>
+
+        <button [disabled]="isPaying()" (click)="pagar()" class="w-full py-4 px-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+          @if (isPaying()) {
+            <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Procesando...
+          } @else {
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            Pagar ahora
+          }
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Edit Client Modal -->
+<div [class.opacity-0]="!editModalOpen()" 
+     [class.pointer-events-none]="!editModalOpen()" 
+     class="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-4 transition-all duration-300">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" (click)="editModalOpen.set(false)"></div>
+  
+  <div [class.scale-100]="editModalOpen()"
+       [class.scale-95]="!editModalOpen()"
+       class="relative w-full max-w-md bg-brand-card border border-brand-border rounded-3xl p-6 shadow-2xl transition-all duration-300 z-10">
+    <div class="flex items-center justify-between border-b border-brand-border/60 pb-4 mb-4">
+      <h3 class="text-lg font-bold text-white flex items-center gap-2">
+        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+        </svg>
+        Editar Cliente
+      </h3>
+      <button (click)="editModalOpen.set(false)" class="text-slate-400 hover:text-white transition-colors p-1.5 hover:bg-brand-border rounded-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="space-y-4">
+      <div>
+        <label for="editNombre" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Nombre Completo</label>
+        <input type="text" id="editNombre" 
+               [ngModel]="editNombre()" 
+               (ngModelChange)="editNombre.set($event)"
+               class="w-full px-4 py-2.5 bg-brand-deep border border-brand-border focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-white rounded-xl outline-none transition-all">
+        <span [class.hidden]="editNombre().trim().length >= 3" class="text-[11px] text-pink-500 mt-1 block">El nombre debe tener al menos 3 caracteres.</span>
+      </div>
+      <div>
+        <label for="editCorreo" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Correo Electrónico</label>
+        <input type="email" id="editCorreo" 
+               [ngModel]="editCorreo()" 
+               (ngModelChange)="editCorreo.set($event)"
+               class="w-full px-4 py-2.5 bg-brand-deep border border-brand-border focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-white rounded-xl outline-none transition-all">
+        <span [class.hidden]="editCorreo().includes('@')" class="text-[11px] text-pink-500 mt-1 block">Ingrese un correo electrónico válido.</span>
+      </div>
+      <div>
+        <label for="editTelefono" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Teléfono de Contacto</label>
+        <input type="tel" id="editTelefono" 
+               [ngModel]="editTelefono()" 
+               (ngModelChange)="editTelefono.set($event)"
+               class="w-full px-4 py-2.5 bg-brand-deep border border-brand-border focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-white rounded-xl outline-none transition-all">
+        <span [class.hidden]="editTelefono().trim().length >= 7" class="text-[11px] text-pink-500 mt-1 block">El teléfono debe tener formato válido.</span>
+      </div>
+    </div>
+    
+    <div class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-brand-border/60">
+      <button (click)="editModalOpen.set(false)" class="px-4 py-2 bg-brand-border/40 hover:bg-brand-border text-slate-300 font-semibold rounded-xl transition-all text-sm">
+        Cancelar
+      </button>
+      <button (click)="guardarEdicion()" class="px-5 py-2 bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-600 hover:to-indigo-600 text-white font-bold rounded-xl transition-all text-sm shadow-lg shadow-cyan-500/15">
+        Guardar Cambios
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div [class.opacity-0]="!checkoutModalOpen()" 
+     [class.pointer-events-none]="!checkoutModalOpen()" 
+     class="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-4 transition-all duration-300">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" (click)="checkoutModalOpen.set(false)"></div>
+  
+  <div [class.scale-100]="checkoutModalOpen()"
+       [class.scale-95]="!checkoutModalOpen()"
+       class="relative w-full max-w-md bg-brand-card border border-brand-border rounded-3xl p-8 shadow-2xl transition-all duration-300 z-10 text-center">
+    <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    
+    <h3 class="text-2xl font-black text-white mb-2">¡Compra Completada!</h3>
+    <p class="text-slate-400 text-xs mb-6">Tu pedido ha sido procesado de manera segura. Recibirás un correo de confirmación con los detalles del envío en breve.</p>
+    
+    <div class="bg-brand-deep border border-brand-border/80 rounded-2xl p-4 mb-6 text-left space-y-2 text-xs">
+      <div class="flex justify-between">
+        <span class="text-slate-400">Total Pagado:</span>
+        <span class="text-white font-bold">{{ checkoutTotal() }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-400">Método de pago:</span>
+        <span class="text-cyan-400 font-medium">Pasarela Segura SSL</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-400">ID de Pedido:</span>
+        <span class="text-slate-300 font-mono">{{ checkoutOrderId() }}</span>
+      </div>
+    </div>
+    
+    <button (click)="checkoutModalOpen.set(false)" class="w-full py-3 px-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-bold rounded-xl transition-all shadow-lg">
+      Entendido
+    </button>
+  </div>
+</div>
+
+<!-- Floating Toasts -->
+<div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+  @for (t of toastService.toasts(); track t.id) {
+    <div class="p-4 rounded-2xl flex items-center gap-3 bg-brand-card border border-brand-border shadow-2xl animate-slide-in-up pointer-events-auto min-w-[280px]">
+      <div class="p-2 rounded-xl"
+           [class.bg-emerald-500\/10]="t.type === 'success'"
+           [class.border-emerald-500\/30]="t.type === 'success'"
+           [class.text-emerald-400]="t.type === 'success'"
+           [class.bg-pink-500\/10]="t.type === 'error'"
+           [class.border-pink-500\/30]="t.type === 'error'"
+           [class.text-pink-400]="t.type === 'error'"
+           [class.bg-amber-500\/10]="t.type === 'warning'"
+           [class.border-amber-500\/30]="t.type === 'warning'"
+           [class.text-amber-400]="t.type === 'warning'"
+           [class.bg-indigo-500\/10]="t.type !== 'success' && t.type !== 'error' && t.type !== 'warning'"
+           [class.border-indigo-500\/30]="t.type !== 'success' && t.type !== 'error' && t.type !== 'warning'"
+           [class.text-indigo-400]="t.type !== 'success' && t.type !== 'error' && t.type !== 'warning'">
+        @if (t.type === 'success') {
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        } @else {
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        }
+      </div>
+      <div class="flex-grow">
+        <p class="text-sm font-semibold text-white">{{ t.message }}</p>
+      </div>
+      <button (click)="toastService.remove(t.id)" class="text-slate-500 hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  }
+</div>
+
+<!-- Footer -->
+<footer class="bg-brand-deep/90 border-t border-brand-border py-12 text-slate-500 text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+    <p class="font-extrabold text-white text-base tracking-wider uppercase">TechStore</p>
+    <p>Computadoras y accesorios tecnológicos premium al mejor precio del mercado.</p>
+    <p class="text-xs text-slate-600">&copy; 2026 TechStore. Todos los derechos reservados.</p>
+  </div>
+</footer>
